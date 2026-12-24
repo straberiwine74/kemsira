@@ -1,4 +1,33 @@
 // Kemsira Wiki: menu, search and Discord count. No libraries.
+
+// ===== NEW PAGES =====
+// Add one line here for each page you make by hand. It then shows in the menu and in search on every page.
+//   file:  the page's file name
+//   title: the name to show
+//   after: the file name of the page it goes under in the menu
+//   words: a few words people might search for
+// Keep the quotes, and the comma at the end of each line. Don't use double quotes inside the text.
+var NEW_PAGES = [
+  { file: "mentors.html", title: "Sebai: Player Mentors", after: "training.html", words: "sebai mentor teach apprentice learn proficiency skill tool language weapon training /mentor" },
+];
+
+// Adds the pages above to the menu and search. No need to change anything below.
+(function () {
+  var here = location.pathname.split('/').pop() || 'index.html', idx = window.WIKI_INDEX = window.WIKI_INDEX || [];
+  NEW_PAGES.forEach(function (p) {
+    if (!document.querySelector('.side nav a[href="' + p.file + '"]')) {
+      var before = document.querySelector('.side nav a[href="' + p.after + '"]');
+      if (before) {
+        var a = document.createElement('a'), group = before.closest('details');
+        a.href = p.file; a.textContent = p.title;
+        before.after(a);
+        if (p.file === here) { a.setAttribute('aria-current', 'page'); group.open = true; }
+      }
+    }
+    if (!idx.some(function (x) { return x.u === p.file; })) idx.push({ u: p.file, t: p.title, s: 'Wiki page', x: p.words || p.title });
+  });
+})();
+
 (function () {
   var btn = document.querySelector('.menu'), side = document.getElementById('side');
   btn.addEventListener('click', function () {
