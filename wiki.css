@@ -1,0 +1,155 @@
+/* Kemsira Wiki: same layout as the Thaleryn wiki, in Kemsira's own colors (river teal, terracotta, sand and gold) */
+@font-face{font-family:Cinzel;font-weight:400;src:url(fonts/cinzel-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Cinzel;font-weight:700;src:url(fonts/cinzel-700.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Cinzel;font-weight:900;src:url(fonts/cinzel-900.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Source Sans 3";font-weight:400;src:url(fonts/source-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Source Sans 3";font-weight:400;font-style:italic;src:url(fonts/source-400i.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Source Sans 3";font-weight:700;src:url(fonts/source-700.woff2) format("woff2");font-display:swap}
+:root{
+  --night:#0c2226; --navy:#143338; --navy-2:#0f5560;
+  --paper:#f8efdc; --paper-2:#fdf8ec; --vellum:#efe1c2;
+  --ink:#33261a; --ink-soft:#6a553f; --heading:#5a2f17;
+  --line:#d3bd92; --gold:#f1d594; --gold-deep:#c8a24a; --flame:#dd7f2a;
+  --clay:#8a3c1b; --clay-2:#a94f24;
+  --radius:10px;
+  --shadow:0 1px 0 rgba(255,255,255,.6) inset,0 6px 18px -10px rgba(52,40,30,.45);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:20px}
+body{margin:0;font-family:"Source Sans 3",system-ui,sans-serif;color:var(--ink);line-height:1.6;font-size:17px;
+  background:radial-gradient(1200px 600px at 85% -10%,rgba(200,162,74,.18),transparent 60%),var(--paper)}
+h1,h2,h3,h4,.cinzel{font-family:Cinzel,Georgia,serif;color:var(--heading);letter-spacing:.02em;line-height:1.2}
+h3{font-size:19px;margin:1.4em 0 .4em}
+p,li,dd{max-width:80ch}
+a{color:var(--navy-2);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--flame);outline-offset:2px}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.88em;background:rgba(20,51,56,.09);padding:.1em .4em;border-radius:4px;color:var(--navy);overflow-wrap:break-word}
+.skip{position:absolute;left:12px;top:-100px;background:#fff;padding:8px;z-index:99}.skip:focus{top:8px}
+
+/* header */
+.site-head{position:relative;color:var(--paper);background:linear-gradient(180deg,var(--night),var(--navy));border-bottom:3px solid var(--gold-deep);z-index:20}
+.head-inner{max-width:1280px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:18px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
+.brand img{display:block;width:44px;height:44px;border-radius:8px}
+.brand .word{font-family:Cinzel,Georgia,serif;font-weight:900;font-size:23px;letter-spacing:.14em;color:var(--gold);display:block;line-height:1.3}
+.brand .sub{font-size:12px;letter-spacing:.06em;color:#d6c59c;display:block;margin-top:-3px;white-space:nowrap}
+.topnav{margin-left:auto;display:flex;gap:2px}
+.topnav a{color:#eadfc4;text-decoration:none;font-family:Cinzel,Georgia,serif;font-size:13px;letter-spacing:.06em;padding:6px 11px;border-radius:999px;white-space:nowrap}
+.topnav a:hover,.topnav a.on{background:rgba(241,213,148,.15);color:var(--gold)}
+.search{position:relative}
+.search input{background:rgba(255,255,255,.08);border:1px solid rgba(241,213,148,.4);color:#f6ecd4;border-radius:999px;padding:7px 14px;font:inherit;font-size:16px;width:190px}
+.search input::placeholder{color:#c9b98f}
+.results{position:absolute;right:0;top:calc(100% + 8px);width:min(420px,90vw);max-height:70vh;overflow:auto;background:var(--paper-2);color:var(--ink);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 18px 40px -16px rgba(0,0,0,.6);padding:6px}
+.results a{display:block;padding:8px 10px;border-radius:8px;text-decoration:none;color:var(--ink)}
+.results a:hover{background:var(--vellum)}
+.results b{font-family:Cinzel,Georgia,serif;color:var(--heading)}
+.results small{display:block;color:var(--ink-soft);font-size:13px}
+.results .none{padding:10px;color:var(--ink-soft)}
+.menu{display:none;margin-left:auto;background:none;border:1px solid rgba(241,213,148,.45);color:var(--gold);border-radius:8px;font-size:20px;min-width:44px;min-height:40px;cursor:pointer}
+
+/* layout */
+.wrap{max-width:1280px;margin:0 auto;padding:0 24px}
+.layout{display:grid;grid-template-columns:236px minmax(0,1fr);gap:44px;padding:30px 0 70px}
+.side{position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow:auto;padding-right:6px}
+.side details{margin-bottom:4px}
+.side summary{font-family:Cinzel,Georgia,serif;font-size:14px;font-weight:700;letter-spacing:.05em;color:var(--ink-soft);cursor:pointer;padding:6px 4px;list-style:none}
+.side summary::-webkit-details-marker{display:none}
+.side summary::before{content:"▸";display:inline-block;width:16px;color:var(--gold-deep)}
+.side details[open] summary::before{content:"▾"}
+.side nav a{display:block;padding:5px 10px 5px 20px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:15px;line-height:1.3}
+.side nav a:hover{background:rgba(211,189,146,.32)}
+.side nav a[aria-current]{background:var(--navy);color:var(--gold)}
+.join{margin:18px 4px 4px;padding:14px;border-radius:var(--radius);background:var(--navy);color:var(--paper);text-align:center;box-shadow:0 0 0 1px var(--gold-deep) inset}
+.join b{display:block;font-family:Cinzel,Georgia,serif;font-size:15px;color:var(--gold);margin-bottom:10px}
+.join a{display:inline-block;padding:7px 16px;border-radius:999px;background:var(--gold);color:var(--night);font-weight:700;font-size:15px;text-decoration:none}
+.join a:hover{background:#fff}
+main{min-width:0}
+
+/* page heading */
+.crumbs{font-size:14px;color:var(--ink-soft)}
+.crumbs a{color:inherit}
+main h1{font-size:clamp(32px,5vw,46px);margin:.1em 0 .3em;font-weight:700;overflow-wrap:break-word}
+.lede{font-size:19px;color:var(--ink-soft);max-width:760px;margin-top:0;font-style:italic}
+.banner{margin:20px 0 22px;border:3px solid var(--gold-deep);border-radius:12px;overflow:hidden;box-shadow:0 14px 30px -16px rgba(0,0,0,.6);background:var(--night)}
+.banner img{display:block;width:100%;aspect-ratio:21/10;object-fit:cover;object-position:50% 45%}
+.banner.whole img{aspect-ratio:auto;height:auto}
+main h2{width:fit-content;max-width:100%;color:var(--gold);background:linear-gradient(180deg,var(--clay-2),var(--clay));padding:7px 32px 7px 18px;border-radius:6px 0 0 6px;clip-path:polygon(0 0,100% 0,calc(100% - 14px) 50%,100% 100%,0 100%);letter-spacing:.04em;font-size:20px;margin:1.7em 0 .7em}
+main h2 code{background:rgba(255,255,255,.16);color:inherit}
+
+/* article with a facts card on the right */
+.split{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:30px;align-items:start}
+.split > .body > :first-child{margin-top:0}
+.facts{background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.facts img{display:block;width:100%;height:auto}
+.facts figcaption,.facts .cap{font-size:14px;font-style:italic;color:var(--ink-soft);padding:8px 16px 0;margin:0}
+.facts dl{margin:0;padding:14px 16px 16px}
+.facts dt{font-family:Cinzel,Georgia,serif;font-size:14px;font-weight:700;color:var(--heading);margin-top:12px}
+.facts dt:first-child{margin-top:0}
+.facts dd{margin:2px 0 0}
+.lit,.cold{display:inline-block;border-radius:999px;padding:1px 12px;font-weight:700;font-size:15px}
+.lit{background:#f6cf8c;color:#6b2c08}.cold{background:#cfdfe0;color:#173e45}
+
+/* cards */
+.grid{display:grid;gap:16px;margin:14px 0 8px}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{display:block;background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-2px);box-shadow:0 12px 26px -14px rgba(52,40,30,.7)}
+.card img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+.card.tall img{aspect-ratio:3/4;object-position:50% 20%}
+.card div{padding:12px 16px 14px}
+.card h3{margin:0 0 .2em;font-size:18px}
+.card p{margin:0;color:var(--ink-soft);font-size:15px;line-height:1.45}
+.card.tall.out{border-color:#7d989b}
+
+/* tables */
+.table-wrap{overflow-x:auto;margin:16px 0;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse;font-size:16px;background:var(--paper-2)}
+thead th{background:var(--navy);color:var(--gold);font-family:Cinzel,Georgia,serif;font-weight:700;letter-spacing:.03em;text-align:left;padding:10px 12px;font-size:14px}
+tbody th{text-align:left;padding:9px 12px;border-top:1px solid var(--line);vertical-align:top;color:var(--heading)}
+td{padding:9px 12px;border-top:1px solid rgba(211,189,146,.6);vertical-align:top}
+tbody tr:nth-child(even) td{background:rgba(239,225,194,.4)}
+td img{display:block;height:56px;width:auto;background:#fff;border-radius:6px;margin:auto}
+table.signs td{text-align:center;vertical-align:middle}table.signs th{text-align:center}
+dt{font-weight:700;color:var(--heading);margin-top:14px}dd{margin:2px 0 0}
+
+/* hero */
+.hero{border-radius:16px;overflow:hidden;color:var(--paper);padding:60px 46px;min-height:440px;margin-bottom:22px;border:2px solid var(--gold-deep);display:flex;flex-direction:column;justify-content:center;
+  background:linear-gradient(90deg,rgba(9,24,27,.88) 0%,rgba(9,24,27,.6) 42%,rgba(9,24,27,0) 78%),url(img/sands-of-kemsira.jpg) center 55%/cover}
+.hero h1{color:var(--gold);font-size:clamp(38px,6.4vw,62px);margin:0 0 .2em;font-weight:900;letter-spacing:.05em;text-shadow:0 2px 6px rgba(0,0,0,.7)}
+.hero p{max-width:480px;font-size:20px;color:#f3e6c8;margin:0 0 20px;text-shadow:0 1px 4px rgba(0,0,0,.8)}
+.btn{display:inline-block;font-family:Cinzel,Georgia,serif;font-weight:700;letter-spacing:.05em;font-size:15px;text-decoration:none;padding:11px 20px;border-radius:999px;margin:4px 8px 4px 0}
+.btn.gold{background:var(--gold);color:var(--night)}
+.btn.ghost{border:1px solid rgba(241,213,148,.7);color:var(--gold);background:rgba(9,24,27,.45)}
+
+/* pager + footer */
+.pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:46px;padding-top:16px;border-top:1px solid var(--line)}
+.pager a{font-family:Cinzel,Georgia,serif;text-decoration:none;font-weight:700}
+.foot{background:var(--night);color:#cdbd95;font-size:15px;padding:24px 0;border-top:3px solid var(--gold-deep)}
+.foot .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.foot .cinzel{color:var(--gold)}
+
+@media (max-width:1120px){.topnav{display:none}.search{margin-left:auto}.menu{margin-left:0}}
+@media (max-width:900px){
+  .layout{grid-template-columns:minmax(0,1fr);gap:10px;padding-top:20px}
+  .side{position:static;max-height:none;display:none;border:1px solid var(--line);border-radius:var(--radius);background:var(--paper-2);padding:10px}
+  .side.open{display:block}
+  .side nav a{padding-top:9px;padding-bottom:9px}
+  .menu{display:block}
+  .g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .split{grid-template-columns:minmax(0,1fr)}
+  .split .facts{order:-1;max-width:420px}
+  .hero{padding:36px 24px;min-height:380px;justify-content:flex-end;background:linear-gradient(180deg,rgba(9,24,27,.1),rgba(9,24,27,.9)),url(img/sands-of-kemsira.jpg) center/cover}
+}
+@media (max-width:600px){
+  .wrap,.head-inner{padding-left:16px;padding-right:16px}
+  .head-inner{gap:10px}
+  .search input{width:128px}
+  .brand .sub{display:none}.brand .word{font-size:18px;letter-spacing:.08em}.brand img{width:36px;height:36px}
+  .grid{gap:12px}.card div{padding:10px 12px 12px}.card h3{font-size:16px}
+  .card.tall p{display:none}
+  main h2{font-size:18px}
+  table{font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){.card{transition:none}}
