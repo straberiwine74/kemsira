@@ -1,4 +1,4 @@
-// Kemsira Wiki: menu and search. No libraries.
+// Kemsira Wiki: menu, search and Discord count. No libraries.
 (function () {
   var btn = document.querySelector('.menu'), side = document.getElementById('side');
   btn.addEventListener('click', function () {
@@ -35,4 +35,17 @@
     if (e.key === 'Escape') { box.hidden = true; q.blur(); }
   });
   document.addEventListener('click', function (e) { if (!e.target.closest('.search')) box.hidden = true; });
+
+  // Discord box: how many people are online (a number only, no names)
+  var join = document.querySelector('.join[data-guild]');
+  if (join && window.fetch) {
+    fetch('https://discord.com/api/guilds/' + join.dataset.guild + '/widget.json')
+      .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+      .then(function (d) {
+        if (typeof d.presence_count !== 'number') return;
+        join.querySelector('.num').textContent = d.presence_count;
+        join.querySelector('.online').hidden = false;
+      })
+      .catch(function () {}); // Discord unreachable: the join button still works
+  }
 })();

@@ -4,6 +4,7 @@ from html.parser import HTMLParser
 here=os.path.dirname(os.path.abspath(__file__)); OUT=sys.argv[1]
 A=json.load(open(here+'/pages.json'))
 INVITE="https://discord.gg/Hvkfv2ncAv"
+GUILD="1582490673070997617"  # Discord server the "online now" box counts
 HOME="Sands of Kemsira Wiki"
 NAV=[("Start here",[HOME,"Getting Started","Character Creation","Server Rules","Frequently Asked Questions"]),
 ("The world",["The World of Kemsira","Geography","History and Lore","Ta-Sekhet","Ta-Se","The Long Storm","The Iteru","Laws and Customs","Life in Kemsira"]),
@@ -156,7 +157,7 @@ def shell(t,main):
 <button class="menu" aria-label="Menu" aria-expanded="false" aria-controls="side">☰</button>
 </div></header>
 <div class="wrap"><div class="layout">
-<aside class="side" id="side"><nav aria-label="Wiki pages">{side}</nav><div class="join"><b>Come play with us</b><a href="{INVITE}">Join the Discord</a></div></aside>
+<aside class="side" id="side"><nav aria-label="Wiki pages">{side}</nav><div class="join" data-guild="{GUILD}"><b>Join us on Discord</b><p class="online" hidden><span class="dot" aria-hidden="true"></span><span class="num"></span> online now</p><a href="{INVITE}">Join the server</a></div></aside>
 <main id="content">
 {main}
 <nav class="pager" aria-label="Next and previous pages">{pv}{nx}</nav></main>

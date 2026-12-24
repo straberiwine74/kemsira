@@ -62,6 +62,10 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:.88em;background:rgba
 .side nav a[aria-current]{background:var(--navy);color:var(--gold)}
 .join{margin:18px 4px 4px;padding:14px;border-radius:var(--radius);background:var(--navy);color:var(--paper);text-align:center;box-shadow:0 0 0 1px var(--gold-deep) inset}
 .join b{display:block;font-family:Cinzel,Georgia,serif;font-size:15px;color:var(--gold);margin-bottom:10px}
+.join .online{margin:0 0 12px;font-size:16px}
+.join .online[hidden]{display:none}
+.join .num{font-weight:700}
+.join .dot{display:inline-block;width:10px;height:10px;margin-right:7px;border-radius:50%;background:#3ba55d;box-shadow:0 0 0 3px rgba(59,165,93,.28)}
 .join a{display:inline-block;padding:7px 16px;border-radius:999px;background:var(--gold);color:var(--night);font-weight:700;font-size:15px;text-decoration:none}
 .join a:hover{background:#fff}
 main{min-width:0}
