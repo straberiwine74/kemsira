@@ -9,6 +9,7 @@
 // Keep the quotes, and the comma at the end of each line. Don't use double quotes inside the text.
 var NEW_PAGES = [
   { file: "mentors.html", title: "Sebai: Player Mentors", after: "training.html", words: "sebai mentor teach apprentice learn proficiency skill tool language weapon training /mentor" },
+  { file: "holidays-and-festivals.html", title: "Holidays and Festivals", after: "laws-and-customs.html", words: "holiday festival calendar harptos midwinter night of lamps greengrass rose festival midsummer copper crown pvp duel shieldmeet open deals highharvestide river's share harvest feast of the moon feast of names" },
 ];
 
 // Adds the pages above to the menu and search. No need to change anything below.
