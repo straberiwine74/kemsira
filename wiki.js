@@ -8,6 +8,7 @@
 //   words: a few words people might search for
 // Keep the quotes, and the comma at the end of each line. Don't use double quotes inside the text.
 var NEW_PAGES = [
+  { file: "merit-the-healer.html", title: "Merit the Healer", after: "old-djed.html", words: "merit healer midwife herbalist clinic mercy of the nine npc" },
   { file: "stamina.html", title: "Stamina", after: "gathering.html", words: "stamina energy tired worn out refill regenerate recharge dig delve gather craft" },
   { file: "mentors.html", title: "Sebai: Player Mentors", after: "training.html", words: "sebai mentor teach apprentice learn proficiency skill tool language weapon training /mentor" },
   { file: "holidays-and-festivals.html", title: "Holidays and Festivals", after: "laws-and-customs.html", words: "holiday festival calendar harptos midwinter night of lamps greengrass rose festival midsummer copper crown pvp duel shieldmeet open deals highharvestide river's share harvest feast of the moon feast of names" },

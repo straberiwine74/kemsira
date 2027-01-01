@@ -23,7 +23,7 @@ TOP=[("Start Here","Getting Started","Start here"),("The World","The World of Ke
 GONE={"Main Page":HOME,"Join Kemsira":"Getting Started","Community":"Discord","Player Handbook":"Avrae Commands","Player Characters":"Character Creation"}
 ORDER=[p for _,ps in NAV for p in ps]; SEC={p:s for s,ps in NAV for p in ps}
 # pages built from pages.json whose menu line comes from NEW_PAGES in wiki.js, so adding one doesn't change every other page: page -> (section, page before, page after)
-EXTRA={"Stamina":("Adventuring","Gathering","Expeditions")}
+EXTRA={"Stamina":("Adventuring","Gathering","Expeditions"),"Merit the Healer":("People","Old Djed","Exploration and Expeditions")}
 SEC.update({p:v[0] for p,v in EXTRA.items()})
 assert set(A)-set(ORDER)-set(EXTRA)-set(GONE)=={"Template:Kemsira"},(set(A)-set(ORDER)-set(EXTRA)-set(GONE))
 def slug(t): return re.sub(r'[^a-z0-9]+','-',t.lower().replace("'","")).strip('-')
@@ -66,7 +66,7 @@ def convert(w):
     return h
 def sub(t):
     m=re.match(r"\s*(.*?)\s*$",t,re.S); return m[1]
-FACTS={"animal":"Sacred animal","domains":"Domains","patron":"Patron of","flame":"Flame","type":"What it is","region":"Where","level":"Level","faction":"Faction","npc":"Who you'll meet","commands":"Commands","channel":"Discord channel","species":"Species","role":"Role","location":"Find them at","teaches":"Teaches","focus":"Focus","home":"Home","trainer":"Trainer","wants":"They want","job":"Daily work"}
+FACTS={"animal":"Sacred animal","domains":"Domains","patron":"Patron of","flame":"Flame","type":"What it is","region":"Where","level":"Level","faction":"Faction","npc":"Who you'll meet","commands":"Commands","channel":"Discord channel","species":"Species","age":"Age","role":"Role","location":"Find them at","teaches":"Teaches","focus":"Focus","home":"Home","trainer":"Trainer","wants":"They want","job":"Daily work"}
 def card(t,text,image=None,cls=""):
     im=f'<img src="{img(image,True)}" alt="" loading="lazy">' if image else ''
     return f'<a class="card {cls}" href="{url(t)}">{im}<div><h3>{E(LABEL.get(t,t) if t in("Locations",) else t,False)}</h3><p>{text}</p></div></a>'
@@ -117,6 +117,9 @@ def page(t):
     if t=="Notable NPCs":
         L=[card(p,re.search(r'\|role\s*= (.+)',A[p])[1],image_of(p),"tall") for p in NAV[6][1][1:]]
         b=b.replace('<div class="table-wrap">',grid(L,3)+'<div class="table-wrap">',1)
+        # people outside the trainers get their card above the second table
+        L=[card(p,re.search(r'\|role\s*= (.+)',A[p])[1],image_of(p),"tall") for p,v in EXTRA.items() if v[0]=="People"]
+        i=b.rindex('<div class="table-wrap">'); b=b[:i]+grid(L,3)+b[i:]
     if t=="Factions and Organizations":
         pass
     b+=extra
