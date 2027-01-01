@@ -30,7 +30,7 @@
 <td>Roll your three stat sets</td>
 </tr>
 <tr>
-<td><code>/ledger-character submit</code></td>
+<td><code>/ledger</code> → <strong>Characters</strong> → <strong>Submit a character</strong></td>
 <td>Submit your character for review</td>
 </tr>
 <tr>
@@ -46,8 +46,8 @@
 <td>One time only. Register your starting gear so you can sell it later.</td>
 </tr>
 <tr>
-<td><code>/ledger-tupper register</code></td>
-<td>Link your Tupper so your writing earns AP and RP XP</td>
+<td><code>/ledger</code> → <strong>Tuppers</strong> → <strong>Register brackets</strong></td>
+<td>Link your Tupper so your writing earns AP and RP XP. Do it for every Tupper.</td>
 </tr>
 <tr>
 <td><code>!update</code></td>
@@ -78,11 +78,11 @@
 </tr>
 <tr>
 <td><code>!sr</code></td>
-<td>Short rest. 2 every 24 hours.</td>
+<td>Short rest. 2 every 24 hours, and a long rest gives them back.</td>
 </tr>
 <tr>
 <td><code>!hd</code></td>
-<td>Spend hit dice, within an hour of starting a short rest</td>
+<td>Spend hit dice to heal. You don't need a short rest first.</td>
 </tr>
 <tr>
 <td><code>!hud</code></td>
@@ -226,11 +226,11 @@
 <tbody>
 <tr>
 <td><code>!dig</code></td>
-<td>Dig at <a href="the-dig-sites.html">The Dig Sites</a>. Twice a day.</td>
+<td>Dig at <a href="the-dig-sites.html">The Dig Sites</a>. 15 <a href="stamina.html">stamina</a> a dig, as often as you like.</td>
 </tr>
 <tr>
 <td><code>!delve</code></td>
-<td>Delve in <a href="the-silent-city.html">The Silent City</a>. Twice a week, level 5+.</td>
+<td>Delve in <a href="the-silent-city.html">The Silent City</a>. 20 <a href="stamina.html">stamina</a>, twice a week, level 5+.</td>
 </tr>
 <tr>
 <td><code>!offering</code></td>
@@ -280,12 +280,16 @@
 <td>Sell relics, treasure, gathered finds, gear and things you crafted</td>
 </tr>
 <tr>
+<td><code>!pawn all -force</code></td>
+<td>Sell everything in bulk, crafting ingredients included. See <a href="the-bazaar.html">The Bazaar</a>.</td>
+</tr>
+<tr>
 <td><code>!job</code></td>
 <td>Two jobs a day</td>
 </tr>
 <tr>
 <td><code>!train</code></td>
-<td>Weekly lessons</td>
+<td>Daily lessons. See <a href="training.html">Training</a>.</td>
 </tr>
 <tr>
 <td><code>!craft</code></td>
@@ -324,11 +328,11 @@
 <tbody>
 <tr>
 <td><code>!gather &lt;farm, forage, fish, trap, mine, wood or bug&gt;</code></td>
-<td>1 stamina a roll. See <a href="gathering.html">Gathering</a>.</td>
+<td>1 <a href="stamina.html">stamina</a> a roll. See <a href="gathering.html">Gathering</a>.</td>
 </tr>
 <tr>
 <td><code>!stamina</code></td>
-<td>How much stamina you have left</td>
+<td>How much <a href="stamina.html">stamina</a> you have, and when you'll be full</td>
 </tr>
 <tr>
 <td><code>!journal</code></td>
@@ -361,7 +365,70 @@
 </tbody>
 </table></div>
 <h2 id="the-ledger">The Ledger</h2>
-<p>The Ledger tracks your characters, your writing and your scenes.</p>
+<p>The Ledger tracks your characters, your writing and your scenes. Run <code>/ledger</code> to open your own private panel, then click what you need. Only you can see it. The front page shows your AP, character slots, banked RP XP and any scenes waiting on you.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>What it's for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Characters</strong></td>
+<td>See your characters and slots, and where each one is in review. <strong>Submit a character</strong> sends in a new one.</td>
+</tr>
+<tr>
+<td><strong>Claim XP</strong></td>
+<td>Turn banked RP XP into a <code>!ledgerxp</code> command, or cancel a claim you haven't used</td>
+</tr>
+<tr>
+<td><strong>Tuppers</strong></td>
+<td><strong>Register brackets</strong> links a Tupper so your posts count. You can remove one here too.</td>
+</tr>
+<tr>
+<td><strong>Alerts</strong></td>
+<td>Get a DM when someone says a name or word you chose. Capitals have to match.</td>
+</tr>
+<tr>
+<td><strong>Birthday</strong></td>
+<td>Save your birthday for a shout-out</td>
+</tr>
+<tr>
+<td><strong>Help</strong></td>
+<td>Quick answers</td>
+</tr>
+</tbody>
+</table></div>
+<p>If you don't see Alerts or Birthday, they're turned off on the server.</p>
+<p>To change a character, open <strong>Characters</strong> and choose it from the menu:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Publish</strong></td>
+<td>Reposts your review post if it went missing</td>
+</tr>
+<tr>
+<td><strong>Resubmit</strong></td>
+<td>Sends it back after you've made the changes staff asked for</td>
+</tr>
+<tr>
+<td><strong>Respec</strong></td>
+<td>Asks staff to change parts of an approved character. Don't run <code>!update</code> until it's approved.</td>
+</tr>
+<tr>
+<td><strong>Retire</strong></td>
+<td>Retires a character and frees up the slot</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="scenes-events-and-tickets">Scenes, events and tickets</h3>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -371,40 +438,12 @@
 </thead>
 <tbody>
 <tr>
-<td><code>/ledger-character list</code></td>
-<td>Your characters and where they are in review</td>
-</tr>
-<tr>
-<td><code>/ledger-character slots</code></td>
-<td>Your character slots and what unlocks the next one</td>
-</tr>
-<tr>
-<td><code>/ledger-character respec &lt;name&gt;</code></td>
-<td>Ask staff to change parts of an approved character</td>
-</tr>
-<tr>
-<td><code>/ledger-character retire &lt;name&gt;</code></td>
-<td>Retire a character and free up the slot</td>
-</tr>
-<tr>
-<td><code>/ledger-ap</code></td>
-<td>Your Activity Points</td>
-</tr>
-<tr>
-<td><code>/ledger-xp view</code></td>
-<td>RP XP banked for each character</td>
-</tr>
-<tr>
-<td><code>/ledger-xp claim</code></td>
-<td>Claim a character's RP XP</td>
-</tr>
-<tr>
-<td><code>/ledger-xp cancel</code></td>
-<td>Cancel a claim you haven't used</td>
-</tr>
-<tr>
 <td><code>/scene join &lt;character&gt;</code></td>
 <td>Join or start the scene in this channel</td>
+</tr>
+<tr>
+<td><code>/scene list</code></td>
+<td>Your active scenes, and which ones are waiting on you</td>
 </tr>
 <tr>
 <td><code>/scene info</code></td>
@@ -416,11 +455,23 @@
 </tr>
 <tr>
 <td><code>/scene end</code></td>
-<td>Wrap it up</td>
+<td>Wrap it up. Only whoever started it, or staff, can.</td>
+</tr>
+<tr>
+<td><code>/scene reminders &lt;on or off&gt;</code></td>
+<td>Turn your scene reminder DMs on or off</td>
+</tr>
+<tr>
+<td><code>/ledger-event list</code></td>
+<td>Open events, and the ones you're in</td>
 </tr>
 <tr>
 <td><code>/ticket open</code></td>
 <td>Open a private ticket with staff</td>
+</tr>
+<tr>
+<td><code>/ticket list</code></td>
+<td>Your tickets</td>
 </tr>
 </tbody>
 </table></div>

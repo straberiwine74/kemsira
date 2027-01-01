@@ -22,7 +22,10 @@ TOP=[("Start Here","Getting Started","Start here"),("The World","The World of Ke
 # pages that only repeated the menu, or only made sense on Fandom -> where their links go now
 GONE={"Main Page":HOME,"Join Kemsira":"Getting Started","Community":"Discord","Player Handbook":"Avrae Commands","Player Characters":"Character Creation"}
 ORDER=[p for _,ps in NAV for p in ps]; SEC={p:s for s,ps in NAV for p in ps}
-assert set(A)-set(ORDER)-set(GONE)=={"Template:Kemsira"},(set(A)-set(ORDER)-set(GONE))
+# pages built from pages.json whose menu line comes from NEW_PAGES in wiki.js, so adding one doesn't change every other page: page -> (section, page before, page after)
+EXTRA={"Stamina":("Adventuring","Gathering","Expeditions")}
+SEC.update({p:v[0] for p,v in EXTRA.items()})
+assert set(A)-set(ORDER)-set(EXTRA)-set(GONE)=={"Template:Kemsira"},(set(A)-set(ORDER)-set(EXTRA)-set(GONE))
 def slug(t): return re.sub(r'[^a-z0-9]+','-',t.lower().replace("'","")).strip('-')
 def url(t): return "index.html" if t==HOME else slug(t)+".html"
 def img(f,thumb=False): return "img/"+("t/" if thumb else "")+slug(f.rsplit('.',1)[0])+(".png" if f.startswith("Ta-Se-") else ".jpg")
@@ -141,8 +144,10 @@ def text(h):
 def shell(t,main):
     side="".join(f'<details{" open" if SEC[t]==s else ""}><summary>{s}</summary>'+"".join(f'<a href="{url(p)}"{" aria-current=\"page\"" if p==t else ""}>{E(LABEL.get(p,p),False)}</a>' for p in ps)+'</details>' for s,ps in NAV)
     top="".join(f'<a href="{url(p)}"{" class=\"on\"" if SEC[t]==s and t!=HOME else ""}>{l}</a>' for l,p,s in TOP)
-    i=ORDER.index(t); pv=f'<a href="{url(ORDER[i-1])}">← {E(LABEL.get(ORDER[i-1],ORDER[i-1]),False)}</a>' if i else '<span></span>'
-    nx=f'<a href="{url(ORDER[i+1])}">{E(LABEL.get(ORDER[i+1],ORDER[i+1]),False)} →</a>' if i+1<len(ORDER) else '<span></span>'
+    i=ORDER.index(t) if t in ORDER else None
+    before,after=EXTRA[t][1:] if i is None else (ORDER[i-1] if i else None,ORDER[i+1] if i+1<len(ORDER) else None)
+    pv=f'<a href="{url(before)}">← {E(LABEL.get(before,before),False)}</a>' if before else '<span></span>'
+    nx=f'<a href="{url(after)}">{E(LABEL.get(after,after),False)} →</a>' if after else '<span></span>'
     title="Kemsira Wiki" if t==HOME else f"{t} | Kemsira Wiki"
     desc=E(text(re.sub(r'^.*?</h1>','',main,flags=re.S))[:155])
     return f'''<!DOCTYPE html>
@@ -169,10 +174,10 @@ def shell(t,main):
 </body></html>
 '''
 os.makedirs(OUT,exist_ok=True); idx=[]
-for t in ORDER:
+for t in ORDER+list(EXTRA):
     m=home() if t==HOME else page(t)
     open(f"{OUT}/{url(t)}","w").write(shell(t,m))
     idx.append({"u":url(t),"t":LABEL.get(t,t) if t==HOME else t,"s":SEC[t],"x":text(re.sub(r'^.*?</h1>','',m,flags=re.S))})
 open(OUT+"/search-index.js","w").write("window.WIKI_INDEX="+json.dumps(idx,ensure_ascii=False)+";")
 for f in("wiki.css","wiki.js"): open(f"{OUT}/{f}","w").write(open(f"{here}/{f}").read())
-print(len(ORDER),"pages")
+print(len(ORDER)+len(EXTRA),"pages")

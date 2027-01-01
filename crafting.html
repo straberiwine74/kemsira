@@ -55,7 +55,7 @@
 </tr>
 <tr>
 <td><code>!craft &lt;part&gt; [pay]</code></td>
-<td>Make a part on the spot, like <code>!craft vial</code>. 1 stamina.</td>
+<td>Make a part on the spot, like <code>!craft vial</code>. 1 <a href="stamina.html">stamina</a>.</td>
 </tr>
 <tr>
 <td><code>!craft start &lt;item&gt; [pay]</code></td>
@@ -80,7 +80,7 @@
 </tbody>
 </table></div>
 <h2 id="making-parts">Making parts</h2>
-<p>Each part takes one roll and <strong>1 stamina</strong>. Miss the roll and you keep your ingredients. A natural 1 ruins them, and a natural 20 makes double.</p>
+<p>Each part takes one roll and <strong>1 <a href="stamina.html">stamina</a></strong>. Miss the roll and you keep your ingredients. A natural 1 ruins them, and a natural 20 makes double.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -143,14 +143,53 @@
 </tr>
 </tbody>
 </table></div>
-<p>Rare finds never get used by accident. Add <code>rare</code> if you want to spend one.</p>
+<p>Rare finds never get used by accident. Add <code>rare</code> if you want to spend one. Magic items are the exception, since each one needs a rare find.</p>
 <h2 id="projects">Projects</h2>
 <p>You can have <strong>3 projects</strong> going at once. Most take one day for every 10 gp the item is worth, rounded up. Supply the ingredients yourself and it goes faster, up to <strong>half the time</strong>. A Potion of Healing takes 5 days if you buy everything, or 3 if you bring it all.</p>
 <p>Spell scrolls have their own times and costs.</p>
+<h2 id="magic-potions-and-items">Magic potions and items</h2>
+<p>Anything magical needs <strong>proficiency in Arcana</strong> as well as the right tool. <a href="archivist-merytre.html">Archivist Merytre</a> teaches it. Hired helpers can't work on magic.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Time</th>
+<th>Materials</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Potion of Climbing</td>
+<td>3 days</td>
+<td>25 gp</td>
+</tr>
+<tr>
+<td>Other magic potions</td>
+<td>5 days</td>
+<td>100 gp</td>
+</tr>
+<tr>
+<td>Uncommon items</td>
+<td>10 days</td>
+<td>200 gp</td>
+</tr>
+</tbody>
+</table></div>
+<p>Gather everything yourself and it takes about half the time. The plain Potion of Healing doesn't need Arcana.</p>
+<p><strong>Potions</strong> (herbalism or alchemy): Climbing, Greater Healing, Water Breathing, Animal Friendship, Resistance, Hill Giant Strength, Fire Breath, Growth and Pugilism, plus Oil of Slipperiness. Resistance picks its damage type at random when you finish.</p>
+<p><strong>Uncommon items</strong> each need one rare find, and <code>pay</code> can buy it for you:</p>
+<ul>
+<li><strong>For a fight:</strong> any weapon +1, Shield +1, Wraps of Unarmed Power +1, Bracers of Archery</li>
+<li><strong>For protection:</strong> Sentinel Shield, Cloak of Protection, Brooch of Shielding, Periapt of Wound Closure</li>
+<li><strong>For casters:</strong> Pearl of Power, Wand of Magic Missiles, Wand of Web</li>
+<li><strong>For the road:</strong> Bag of Holding, Goggles of Night, Boots of Elvenkind, Rope of Climbing, Gloves of Swimming and Climbing, Decanter of Endless Water</li>
+<li><strong>For secrets:</strong> Hat of Disguise, Helm of Comprehending Languages, Sending Stones</li>
+</ul>
+<p>Some start from an ordinary item, like a shield or a weapon, and it gets used up. If the item casts a spell, its maker needs that spell on their sheet and prepared each day they work. <code>!craft plan &lt;item&gt;</code> shows exactly what yours needs.</p>
 <h2 id="quality">Quality</h2>
 <p>Every work day rolls your tool check. Average <strong>15 or better</strong> across the project and it's <strong>fine work</strong>. A natural 20 gets an extra day done. A natural 1 costs you 1d4 gp, but the progress still counts. You'll work at disadvantage if you're drunk or cursed.</p>
 <h2 id="selling-what-you-make">Selling what you make</h2>
-<p><code>!pawn</code> your work at <a href="the-bazaar.html">The Bazaar</a> for <strong>75%</strong> of book price, or <strong>full price</strong> for fine work.</p>
+<p><code>!pawn</code> your work at <a href="the-bazaar.html">The Bazaar</a> for <strong>75%</strong> of book price, or <strong>full price</strong> for fine work. Magic potions and items sell for no more than their materials cost, so make those to use or trade.</p>
 <h2 id="trades">Trades</h2>
 <p>Herbalism, smithing, leatherworking, calligraphy, alchemy, brewing, carpentry, woodcarving, jewelcrafting, painting, tinkering, weaving, glassblowing, pottery, cartography, cobbling, masonry, poisoncraft and costuming.</p>
 
